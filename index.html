@@ -35,8 +35,8 @@ button{cursor:pointer}
 .kb{position:relative;display:flex;height:150px;border-radius:0 0 10px 10px;overflow:hidden;border-top:5px solid var(--ebony)}
 .key{flex:1;background:var(--key);border:1px solid var(--keyedge);border-top:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-size:16px;font-weight:500;color:#2a2a2e;cursor:pointer;transition:background .12s;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .key:active{background:light-dark(#ecebe7,#cfccc4)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 16px;background:var(--panel);padding:5px;border-radius:12px}
-.tabs button{border:0;background:transparent;min-height:42px;font-size:15px;font-weight:600;color:var(--soft);padding:0 4px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 16px;background:var(--panel);padding:5px;border-radius:12px}
+.tabs button{border:0;background:transparent;min-height:42px;font-size:14px;font-weight:600;color:var(--soft);padding:0 4px}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .qcat{font-size:13px;color:var(--accent);margin:0 0 6px;font-weight:600}
 .qtext{font-size:18px;line-height:1.4;margin:0 0 14px;font-weight:600}
@@ -51,6 +51,18 @@ button{cursor:pointer}
 .favs p{margin:0 0 4px}.favs .fq{font-weight:600}.favs .fa{color:var(--ok)}.favs .fe{font-size:14px;color:var(--soft)}.favs .small{margin-top:4px}
 .eans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.eans.seven{grid-template-columns:repeat(4,minmax(0,1fr))}.eans .opt{text-align:center}
 #eFb.ok{color:var(--ok)!important}#eFb.bad{color:var(--bad)!important}
+.pk{flex:1;background:var(--key);border:1px solid var(--keyedge);border-top:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-size:16px;font-weight:500;color:#2a2a2e;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.pk:active{background:light-dark(#ecebe7,#cfccc4)}
+.pblk{position:absolute;top:0;width:10%;height:58%;background:var(--ebony);border-radius:0 0 4px 4px;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.pblk:active{background:#3a3a40}
+.pk.right,.pblk.right{background:var(--okbg);color:var(--ok)}.pblk.right{background:var(--ok)}.pk.wrong{background:var(--badbg);color:var(--bad)}.pblk.wrong{background:var(--bad)}
+#pFb.ok{color:var(--ok)!important}#pFb.bad{color:var(--bad)!important}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.plist li{display:flex;gap:6px;align-items:stretch}
+.pitem{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:10px 12px;min-height:56px;flex:1}
+.pitem b{display:block;font-size:15px}.pitem small{display:block;font-size:12.5px;color:var(--soft);line-height:1.35}
+.plv{font-size:13px;color:var(--accent);font-weight:600;text-align:right;white-space:nowrap}.plv small{color:var(--ok)}
+.pdel{margin:0;width:auto}
+.inp{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;margin-top:2px}
 .tip{background:var(--bg);border-left:3px solid var(--accent);padding:8px 12px;border-radius:6px;font-size:14px;margin:6px 0 10px}
 .key.sel{background:light-dark(#dfe7f7,#3a4a6a);color:light-dark(#1d3f8a,#e6eeff)}
 .key.right{background:var(--okbg);color:var(--ok)}.key.wrong{background:var(--badbg);color:var(--bad)}
@@ -82,7 +94,7 @@ button{cursor:pointer}
 <body>
 <main class="wrap">
 <h1>Piyano antrenmanı</h1>
-<nav class="tabs" role="tablist"><button data-t="nota" role="tab">🎼 Nota</button><button data-t="quiz" role="tab">🏛️ Tarih</button><button data-t="kulak" role="tab">👂 Kulak</button></nav>
+<nav class="tabs" role="tablist"><button data-t="nota" role="tab">🎼 Nota</button><button data-t="quiz" role="tab">🏛️ Tarih</button><button data-t="kulak" role="tab">👂 Kulak</button><button data-t="parca" role="tab">🎹 Parça</button></nav>
 <div id="tab-nota">
 <p class="sub">Portedeki notayı gör, piyanoda doğru tuşa bas. Birden çok nota varsa hepsine bas. Yanlış yaptığın notalar daha sık gelir; iyi gittikçe seviye yavaşça zorlaşır.</p>
 
@@ -190,6 +202,33 @@ button{cursor:pointer}
 <button id="eNext" class="small primary" hidden>Sonraki</button>
 </section>
 <p class="empty" id="eS" style="margin-top:10px"></p>
+</div>
+
+<div id="tab-parca" hidden>
+<div id="pList">
+<p class="sub">Bir parça seç: notaları sırayla porte üzerinde gelir, her notayı piyano tuşuyla bil. Siyah tuşlar diyez/bemol notalar içindir. Listedekiler telif sorunu olmayan, kolaylaştırılmış ezgiler.</p>
+<ul class="plist" id="pItems"></ul>
+<section class="band gate">
+<h2 style="margin-bottom:4px">Kendi parçanı ekle</h2>
+<p class="empty" style="margin-bottom:10px">Nota kitabındaki notaları sırayla, boşlukla ayırarak yaz: <b>Mi Mi Fa Sol Sol Fa Mi Re</b>. Diyez için <b>#</b> (Fa#), bemol için <b>b</b> (Sib). Uygulama her notayı bir öncekine en yakın yere koyar; bir oktav yukarı için sonuna <b>'</b> (Do'), aşağı için <b>,</b> (Sol,) ekle.</p>
+<label>Parçanın adı<input id="pName" class="inp" maxlength="60" placeholder="ör. Interstellar (kendi notamdan)"></label>
+<label style="margin-top:8px">Anahtar<select id="pClefSel"><option value="g">Sol anahtarı (sağ el)</option><option value="f">Fa anahtarı (sol el)</option></select></label>
+<label style="margin-top:8px">Notalar<textarea id="pNotes" class="inp" rows="4" placeholder="Do Re Mi Do Do Re Mi Do"></textarea></label>
+<button id="pAdd" class="small primary">Parçayı ekle</button>
+<p id="pMsg" class="empty" style="margin-top:8px" aria-live="polite"></p>
+</section>
+</div>
+<div id="pPlay" hidden>
+<div class="btns" style="align-items:center;justify-content:space-between;margin-bottom:8px"><button id="pBack" class="small" style="margin:0">← Parçalar</button><b id="pProg"></b></div>
+<h2 id="pTitle" style="font-size:18px"></h2>
+<div class="meter"><i id="pBar"></i></div>
+<section class="stage">
+<svg id="pStaff" viewBox="0 0 360 150" role="img" aria-label="Parçanın notaları" style="display:block;width:100%;height:auto"></svg>
+<p id="pFb" aria-live="polite" style="min-height:28px;margin:6px 4px 10px;font-size:15px;color:var(--soft)"></p>
+<div class="kb" id="pKb"><div class="pk" tabindex="0" data-s="0">Do</div><div class="pk" tabindex="0" data-s="2">Re</div><div class="pk" tabindex="0" data-s="4">Mi</div><div class="pk" tabindex="0" data-s="5">Fa</div><div class="pk" tabindex="0" data-s="7">Sol</div><div class="pk" tabindex="0" data-s="9">La</div><div class="pk" tabindex="0" data-s="11">Si</div><div class="pblk" tabindex="0" data-s="1" style="left:calc(100%/7*1 - 5%)" aria-label="Do diyez"></div><div class="pblk" tabindex="0" data-s="3" style="left:calc(100%/7*2 - 5%)" aria-label="Re diyez"></div><div class="pblk" tabindex="0" data-s="6" style="left:calc(100%/7*4 - 5%)" aria-label="Fa diyez"></div><div class="pblk" tabindex="0" data-s="8" style="left:calc(100%/7*5 - 5%)" aria-label="Sol diyez"></div><div class="pblk" tabindex="0" data-s="10" style="left:calc(100%/7*6 - 5%)" aria-label="La diyez"></div></div>
+<div id="pEnd" hidden><p id="pSum" style="margin:4px 4px 12px;font-size:15px"></p><button id="pAgain" class="small primary">Tekrar çal</button></div>
+</section>
+</div>
 </div>
 </main>
 
@@ -353,7 +392,7 @@ function buildLvl(){$('lvl').innerHTML=LV.map((L,i)=>i?`<option value="${i}"${i>
 function applyUI(){$('clef').value=S.settings.clef;buildLvl();$('fb').className='';renderStats();next();$('fb').textContent=prompt0()}
 
 document.querySelectorAll('.key').forEach(k=>{k.addEventListener('click',()=>press(+k.dataset.i,k));k.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();press(+k.dataset.i,k)}})});
-document.addEventListener('keydown',e=>{const m={c:0,d:1,e:2,f:3,g:4,a:5,b:6}[e.key.toLowerCase()];if(m!==undefined&&e.target.tagName!='SELECT'&&!e.repeat){const k=document.querySelectorAll('.key')[m];press(m,k)}});
+document.addEventListener('keydown',e=>{const m={c:0,d:1,e:2,f:3,g:4,a:5,b:6}[e.key.toLowerCase()];if(m!==undefined&&e.target.tagName!='SELECT'&&e.target.tagName!='INPUT'&&e.target.tagName!='TEXTAREA'&&!e.repeat&&!$('tab-nota').hidden){const k=document.querySelectorAll('.key')[m];press(m,k)}});
 function setting(){const l=Math.min(+$('lvl').value,S.unl);S.settings={clef:$('clef').value,lvl:l};saveLocal();renderStats();next();$('fb').className='';$('fb').textContent=prompt0()}
 $('clef').addEventListener('change',setting);$('lvl').addEventListener('change',setting);
 $('clr').addEventListener('click',()=>{if(!clrArm){clrArm=true;$('clr').textContent='Emin misin? Tekrar dokun';setTimeout(()=>{clrArm=false;$('clr').textContent='Zayıf nota listesini sıfırla'},4000);return}
@@ -550,6 +589,95 @@ $('ePlay').addEventListener('click',ePlay);$('eNext').addEventListener('click',(
 buildE();eNew();
 
 window.addEventListener('piano-restore',()=>{Q=ld('pianoQuiz',{pts:0,st:{},fav:[],cat:'all',hist:[]});E=ld('pianoKulak',{lvl:1,unl:1,lv:{}});$('qCatSel').value=Q.cat;qNext();buildE();eNew()});
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=['Do','Re','Mi','Fa','Sol','La','Si'],SEMI=[0,2,4,5,7,9,11];
+const oct=(s,k)=>s.split(' ').map(t=>t.replace(/\d$/,m=>+m+k)).join(' ');
+const r=(s,n)=>Array(n).fill(s).join(' ');
+// Telifsiz (kamu malı) melodiler; kolay düzenleme, sadece notaların yüksekliği
+const ODE='E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4';
+const FJ='C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4 E4 F4 G4 G4 A4 G4 F4 E4 C4 G4 A4 G4 F4 E4 C4 C4 G3 C4 C4 G3 C4';
+const MARY='E4 D4 C4 D4 E4 E4 E4 D4 D4 D4 E4 G4 G4 E4 D4 C4 D4 E4 E4 E4 E4 D4 D4 E4 D4 C4';
+const LIB=[
+{id:'ode',t:'Neşeye Övgü (Ode to Joy)',by:'Beethoven, 9. Senfoni',lv:'Kolay',c:'g',s:ODE},
+{id:'mary',t:'Mary Had a Little Lamb',by:'Amerikan halk şarkısı',lv:'Kolay',c:'g',s:MARY},
+{id:'twinkle',t:'Ah vous dirai-je, maman (Twinkle)',by:'Fransız halk ezgisi · Mozart varyasyonlarının teması',lv:'Kolay',c:'g',s:'C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4'},
+{id:'fj',t:'Frère Jacques (Tembel çocuk)',by:'Fransız halk şarkısı',lv:'Kolay',c:'g',s:FJ},
+{id:'hans',t:'Daha dün annemizin',by:'Alman halk ezgisi (Hänschen klein)',lv:'Kolay',c:'g',s:'G4 E4 E4 F4 D4 D4 C4 D4 E4 F4 G4 G4 G4 G4 E4 E4 F4 D4 D4 C4 E4 G4 G4 C4 D4 D4 D4 D4 D4 E4 F4 E4 E4 E4 E4 E4 F4 G4 G4 E4 E4 F4 D4 D4 C4 E4 G4 G4 C4'},
+{id:'london',t:'London Bridge',by:'İngiliz halk şarkısı',lv:'Kolay',c:'g',s:'G4 A4 G4 F4 E4 F4 G4 D4 E4 F4 E4 F4 G4 G4 A4 G4 F4 E4 F4 G4 D4 G4 E4 C4'},
+{id:'mac',t:'Old MacDonald',by:'Amerikan halk şarkısı',lv:'Kolay',c:'g',s:'G4 G4 G4 D4 E4 E4 D4 B4 B4 A4 A4 G4 D4 G4 G4 G4 D4 E4 E4 D4 B4 B4 A4 A4 G4'},
+{id:'jingle',t:'Jingle Bells',by:'James Lord Pierpont, 1857',lv:'Kolay',c:'g',s:'E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 E4 D4 D4 E4 D4 G4 E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 G4 G4 F4 D4 C4'},
+{id:'carol',t:'Carol of the Bells · ana motif',by:'Mıkola Leontoviç (Şçedrık), la minöre aktarılmış',lv:'Kolay',c:'g',s:r('C5 B4 C5 A4',4)+' '+r('E5 D5 E5 C5',4)+' '+r('C5 B4 C5 A4',2)},
+{id:'lune',t:'Au clair de la lune',by:'Fransız halk şarkısı',lv:'Orta',c:'g',s:'C4 C4 C4 D4 E4 D4 C4 E4 D4 D4 C4 C4 C4 C4 D4 E4 D4 C4 E4 D4 D4 C4 D4 D4 D4 D4 A3 A3 D4 C4 B3 A3 G3 C4 C4 C4 D4 E4 D4 C4 E4 D4 D4 C4'},
+{id:'bday',t:'İyi ki doğdun (Happy Birthday)',by:'Hill kardeşler, kamu malı',lv:'Orta',c:'g',s:'G3 G3 A3 G3 C4 B3 G3 G3 A3 G3 D4 C4 G3 G3 G4 E4 C4 B3 A3 F4 F4 E4 C4 D4 C4'},
+{id:'bach',t:'Prelüd Do majör · ilk 4 ölçü',by:'J. S. Bach, BWV 846 (iki elin notaları tek portede)',lv:'Orta',c:'g',s:'C4 E4 G4 C5 E5 G4 C5 E5 C4 D4 A4 D5 F5 A4 D5 F5 B3 D4 G4 D5 F5 G4 D5 F5 C4 E4 G4 C5 E5 G4 C5 E5'},
+{id:'turca',t:'Rondo alla Turca · açılış',by:'Mozart, K.331 (diyezli notalar: siyah tuşlar)',lv:'Orta',c:'g',s:'B4 A4 G#4 A4 C5 D5 C5 B4 C5 E5 F5 E5 D#5 E5 B5 A5 G#5 A5 B5 A5 G#5 A5 C6'},
+{id:'odeF',t:'Neşeye Övgü · sol el',by:'Beethoven (fa anahtarı)',lv:'Kolay',c:'f',s:oct(ODE,-1)},
+{id:'maryF',t:'Mary Had a Little Lamb · sol el',by:'fa anahtarı',lv:'Kolay',c:'f',s:oct(MARY,-1)},
+{id:'fjF',t:'Frère Jacques · sol el',by:'fa anahtarı',lv:'Orta',c:'f',s:oct(FJ,-1)}
+];
+function sp(s){return s.trim().split(/\s+/).map(t=>{const m=t.match(/^([A-G])([#b]?)(\d)$/);const i='CDEFGAB'.indexOf(m[1]);return{d:(+m[3]-4)*7+i,a:m[2]=='#'?1:m[2]=='b'?-1:0}})}
+let P={best:{},custom:[]};try{const o=JSON.parse(localStorage.getItem('pianoParca'));if(o&&typeof o=='object')P=Object.assign(P,o)}catch(e){}
+const save=()=>{try{localStorage.setItem('pianoParca',JSON.stringify(P))}catch(e){}};
+const all=()=>LIB.map(p=>Object.assign({},p,{n:sp(p.s)})).concat(P.custom.map(p=>Object.assign({},p,{lv:'Benim',custom:1})));
+const pc=n=>((SEMI[((n.d%7)+7)%7]+n.a)%12+12)%12;
+const name=n=>N[((n.d%7)+7)%7]+(n.a>0?'♯':n.a<0?'♭':'');
+let cur=null;
+
+function list(){$('pPlay').hidden=true;$('pList').hidden=false;
+const ps=all();$('pItems').innerHTML=ps.map((p,i)=>{const b=P.best[p.id];return `<li><button class="pitem" data-i="${i}"><span><b>${esc(p.t)}</b><small>${esc(p.by||'Kendi eklediğin')} · ${p.c=='f'?'Fa anahtarı':'Sol anahtarı'} · ${p.n.length} nota</small></span><span class="plv">${esc(p.lv)}${b?`<small>en iyi %${b.acc}</small>`:''}</span></button>${p.custom?`<button class="small pdel" data-id="${esc(p.id)}">Sil</button>`:''}</li>`}).join('');
+$('pItems').querySelectorAll('.pitem').forEach(b=>b.addEventListener('click',()=>start(ps[+b.dataset.i])));
+$('pItems').querySelectorAll('.pdel').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.arm){P.custom=P.custom.filter(p=>p.id!=b.dataset.id);save();list()}else{b.dataset.arm=1;b.textContent='Emin misin?'}}))}
+
+function start(p){cur={p,i:0,res:[],t0:performance.now(),tq:performance.now(),lock:false};$('pList').hidden=true;$('pPlay').hidden=false;$('pEnd').hidden=true;$('pKb').hidden=false;
+$('pTitle').textContent=p.t;$('pFb').className='';$('pFb').textContent='Yeşil çerçeveli notanın tuşuna bas.';draw();window.scrollTo({top:0})}
+
+const H=12,TOP=56,BOT=TOP+4*H,X0=84,DX=34,VIS=8;const fit={};
+function yOf(c,d){return BOT-(d-(c=='g'?2:-10))*H/2}
+function draw(){const{p,i}=cur,c=p.c,st='stroke="currentColor" stroke-width="1.1"';const w0=Math.max(0,Math.min(i-2,p.n.length-VIS));
+let s='<g style="color:var(--soft)">';for(let k=0;k<5;k++){const y=TOP+k*H;s+=`<line x1="8" x2="352" y1="${y}" y2="${y}" ${st}/>`}
+const base=c=='g'?2:-10,top=base+8;let heads='';
+for(let j=w0;j<Math.min(p.n.length,w0+VIS);j++){const n=p.n[j],x=X0+(j-w0)*DX,y=yOf(c,n.d);
+if(n.d<base)for(let k=base-2;k>=n.d;k-=2)s+=`<line x1="${x-15}" x2="${x+15}" y1="${yOf(c,k)}" y2="${yOf(c,k)}" ${st}/>`;
+if(n.d>top)for(let k=top+2;k<=n.d;k+=2)s+=`<line x1="${x-15}" x2="${x+15}" y1="${yOf(c,k)}" y2="${yOf(c,k)}" ${st}/>`;
+const col=j<i?(cur.res[j].ok?'var(--ok)':'var(--bad)'):'var(--ink)',op=j<i?0.55:1;
+if(n.a)heads+=`<text x="${x-21}" y="${y+5}" font-size="17" text-anchor="middle" fill="${col}" opacity="${op}">${n.a>0?'♯':'♭'}</text>`;
+heads+=`<ellipse cx="${x}" cy="${y}" rx="8.5" ry="6" transform="rotate(-20 ${x} ${y})" fill="${col}" opacity="${op}"/>`;
+if(j==i)heads+=`<rect x="${x-15}" y="${y-13}" width="30" height="26" rx="6" fill="none" stroke="var(--ok)" stroke-width="2.5"/>`}
+s+='</g>'+`<text id="pClef" font-size="60" fill="var(--ink)" style="font-family:'Noto Music',serif">${c=='g'?'&#x1D11E;':'&#x1D122;'}</text>`+heads;
+$('pStaff').innerHTML=s;clef(c);$('pProg').textContent=`${Math.min(i+1,p.n.length)}/${p.n.length}`;$('pBar').style.width=(i/p.n.length*100)+'%'}
+function clef(c){const t=$('pClef');try{let f=fit[c];if(!f){const b=t.getBBox();if(!b.height)return;const want=c=='g'?[TOP-2*H,BOT+1.6*H]:[TOP-1,TOP+3.2*H];const sc=(want[1]-want[0])/b.height;f={sc,tx:14-b.x*sc,ty:want[0]-b.y*sc};if(document.fonts&&document.fonts.status=='loaded')fit[c]=f}t.setAttribute('transform',`translate(${f.tx} ${f.ty}) scale(${f.sc})`)}catch(e){}}
+
+function press(semi,el){if(!cur||cur.lock||$('pPlay').hidden)return;const{p,i}=cur;const n=p.n[i];if(!n)return;
+const ok=semi==pc(n),t=(performance.now()-cur.tq)/1000;cur.res.push({ok,t:Math.min(t,30)});
+if(ok){el.classList.add('right');$('pFb').className='ok';$('pFb').textContent=`Doğru: ${name(n)}`;cur.i++;cur.tq=performance.now();setTimeout(()=>el.classList.remove('right'),250);if(cur.i>=p.n.length)return end();draw()}
+else{cur.lock=true;el.classList.add('wrong');const rk=document.querySelector(`#pKb [data-s="${pc(n)}"]`);rk&&rk.classList.add('right');$('pFb').className='bad';$('pFb').textContent=`Doğrusu: ${name(n)}. Devam ediyoruz.`;
+setTimeout(()=>{el.classList.remove('wrong');rk&&rk.classList.remove('right');cur.i++;cur.tq=performance.now();cur.lock=false;if(cur.i>=p.n.length)end();else draw()},1400)}}
+
+function end(){const{p,res}=cur;draw();const ok=res.filter(r=>r.ok).length,acc=Math.round(100*ok/res.length),tm=res.reduce((a,r)=>a+r.t,0)/res.length;
+const b=P.best[p.id];const rec=!b||acc>b.acc||(acc==b.acc&&tm<b.t);if(rec)P.best[p.id]={acc,t:Math.round(tm*10)/10};save();
+const wr={};res.forEach((r,j)=>{if(!r.ok){const k=name(p.n[j]);wr[k]=(wr[k]||0)+1}});const wl=Object.entries(wr).sort((a,b)=>b[1]-a[1]);
+$('pKb').hidden=true;$('pFb').className='';$('pFb').textContent='';$('pEnd').hidden=false;
+$('pSum').innerHTML=`<b>%${acc} doğru</b> · nota başına ${tm.toFixed(1).replace('.',',')} sn${rec?' · 🎉 yeni rekor':''}<br>`+(wl.length?`Karıştırdığın notalar: ${wl.map(([k,v])=>`${esc(k)} (${v})`).join(', ')}`:'Hiç hata yok!')+
+`<br><span class="tip" style="display:block;margin-top:10px">Şimdi piyanoda çal: metronom 60 BPM, önce sadece notaları bularak, yavaşça. Takıldığın yeri 3 kez ayrı çalış.${acc<90?' Önce burada %90\'a çık, sonra hızlan.':''}</span>`}
+
+function parse(txt,c){const toks=txt.replace(/[,;]+(?=\s|$)/g,m=>m).trim().split(/\s+/).filter(Boolean);const out=[];let prev=c=='g'?3:-4;
+for(const raw of toks){let t=raw.toLocaleLowerCase('tr').replace('♯','#').replace('♭','b');let dir=0;
+while(/['’]$/.test(t)){dir++;t=t.slice(0,-1)}while(/,$/.test(t)){dir--;t=t.slice(0,-1)}
+const m=t.match(/^(do|re|mi|fa|sol|la|si)(#|b)?$/);if(!m)throw raw;const idx=N.map(x=>x.toLocaleLowerCase('tr')).indexOf(m[1]);const a=m[2]=='#'?1:m[2]=='b'?-1:0;
+let best=null;for(let o=-4;o<=3;o++){const d=o*7+idx;if(dir>0&&d<=prev)continue;if(dir<0&&d>=prev)continue;if(best===null||Math.abs(d-prev)<Math.abs(best-prev)||(Math.abs(d-prev)==Math.abs(best-prev)&&d>best))best=d}
+if(dir>1)best+=7*(dir-1);if(dir<-1)best-=7*(-dir-1);out.push({d:best,a});prev=best}return out}
+$('pAdd').addEventListener('click',()=>{const t=$('pName').value.trim()||'Parçam',c=$('pClefSel').value;try{const n=parse($('pNotes').value,c);if(n.length<2)throw'';
+P.custom.push({id:'c'+Date.now(),t,c,n});save();$('pNotes').value='';$('pName').value='';$('pMsg').textContent=`"${t}" eklendi (${n.length} nota). Listeden açabilirsin.`;list()}
+catch(e){$('pMsg').textContent=e?`Anlayamadım: "${e}". Nota adlarını Do Re Mi Fa Sol La Si şeklinde, boşlukla ayırarak yaz.`:'En az 2 nota yaz.'}});
+$('pBack').addEventListener('click',list);$('pAgain').addEventListener('click',()=>start(cur.p));
+document.querySelectorAll('#pKb [data-s]').forEach(k=>k.addEventListener('click',()=>press(+k.dataset.s,k)));
+list();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(cur&&!$('pPlay').hidden)draw()});
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js')</script>
